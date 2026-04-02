@@ -1,0 +1,105 @@
+.dashboard { }
+
+.dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.dashboard__date {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding-top: 6px;
+}
+
+.recent-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.recent-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.recent-card__title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.recent-card__count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+  animation: fadeIn 0.4s ease both;
+}
+
+.recent-item:last-child { border-bottom: none; }
+
+.recent-item:hover { background: var(--bg-card-hover); }
+
+.recent-item__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.recent-item__dot--income { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.recent-item__dot--expense { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
+.recent-item__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent-item__desc {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.recent-item__meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.recent-item__amount {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.recent-item__amount--income { color: var(--green); }
+.recent-item__amount--expense { color: var(--red); }
+
+@media (max-width: 600px) {
+  .dashboard__header { flex-direction: column; gap: 4px; }
+  .dashboard__date { display: none; }
+}

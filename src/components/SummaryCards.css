@@ -1,0 +1,95 @@
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.summary-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.summary-card--accent::before { background: var(--accent); }
+.summary-card--green::before { background: var(--green); }
+.summary-card--red::before { background: var(--red); }
+.summary-card--amber::before { background: var(--amber); }
+
+.summary-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.summary-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.summary-card__label {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.summary-card__icon {
+  font-size: 18px;
+  opacity: 0.5;
+}
+
+.summary-card--accent .summary-card__icon { color: var(--accent); opacity: 1; }
+.summary-card--green .summary-card__icon { color: var(--green); opacity: 1; }
+.summary-card--red .summary-card__icon { color: var(--red); opacity: 1; }
+.summary-card--amber .summary-card__icon { color: var(--amber); opacity: 1; }
+
+.summary-card__value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.summary-card__change {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.summary-card__change--pos { color: var(--green); }
+.summary-card__change--neg { color: var(--red); }
+
+@media (max-width: 1024px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+  .summary-card__value {
+    font-size: 22px;
+  }
+}
